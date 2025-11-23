@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeLinko - Secure Escrow Platform</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f9fafb;
+            color: #1f2937;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links button:hover {
+            opacity: 0.8;
+        }
+
+        .btn-primary {
+            background: white !important;
+            color: #2563eb !important;
+            padding: 0.5rem 1.5rem !important;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #f3f4f6 !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 5rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero .highlight {
+            color: #2563eb;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-blue {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-blue:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-outline {
+            background: white;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .btn-outline:hover {
+            background: #eff6ff;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+            padding: 4rem 1.5rem;
+            margin: 4rem 0;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        /* Form Styles */
+        .form-container {
+            max-width: 500px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .form-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header i {
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+
+        .form-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: #6b7280;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-header span {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .transaction-list {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .transaction-item {
+            border: 2px solid #e5e7eb;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .transaction-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .transaction-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .transaction-title {
+            font-weight: bold;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .transaction-info {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .transaction-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-progress {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 3rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links.mobile-active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #1e40af;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .alert {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .alert-info {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">
+                <i data-feather="shield"></i>
+                <span>SafeLinko</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <button onclick="showPage('home')">Home</button>
+                <button onclick="showPage('how-it-works')">How It Works</button>
+                <button onclick="showPage('pricing')">Pricing</button>
+                <button onclick="showPage('about')">About</button>
+                <button id="dashboardBtn" class="hidden" onclick="showPage('dashboard')">Dashboard</button>
+                <button id="loginBtn" onclick="showPage('login')">Login</button>
+                <button id="signupBtn" class="btn-primary" onclick="showPage('register')">Sign Up</button>
+                <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>Secure Transactions, <span class="highlight">Peace of Mind</span></h1>
+            <p>SafeLinko protects buyers and sellers with trusted escrow services. Your money stays secure until both parties are satisfied.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-blue" onclick="showPage('register')">
+                    Start a Transaction
+                    <i data-feather="arrow-right"></i>
+                </button>
+                <button class="btn btn-outline" onclick="showPage('how-it-works')">Learn More</button>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <i data-feather="lock" width="48" height="48"></i>
+                <h3>Bank-Level Security</h3>
+                <p>Your funds are protected with military-grade encryption and secure storage.</p>
+            </div>
+            <div class="feature-card">
+                <i data-feather="check-circle" width="48" height="48"></i>
+                <h3>Verified Transactions</h3>
+                <p>Every transaction is verified and monitored to ensure fairness for all parties.</p>
+            </div>
+            <div class="feature-card">
+                <i data-feather="users" width="48" height="48"></i>
+                <h3>Dispute Resolution</h3>
+                <p>Expert support team available 24/7 to resolve any transaction disputes.</p>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$250M+</div>
+                    <div class="stat-label">Secured</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="form-container">
+            <div class="form-card">
+                <div class="form-header">
+                    <i data-feather="shield" width="64" height="64"></i>
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your SafeLinko account</p>
+                </div>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-blue" style="width: 100%;">Sign In</button>
+                </form>
+                <p style="text-align: center; margin-top: 1.5rem; color: #6b7280;">
+                    Don't have an account? <a href="#" onclick="showPage('register'); return false;" style="color: #2563eb; font-weight: 600;">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register" class="page">
+        <div class="form-container">
+            <div class="form-card">
+                <div class="form-header">
+                    <i data-feather="shield" width="64" height="64"></i>
+                    <h2>Create Account</h2>
+                    <p>Join thousands of secure transactions</p>
+                </div>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="registerName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="registerEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="registerPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-blue" style="width: 100%;">Create Account</button>
+                </form>
+                <p style="text-align: center; margin-top: 1.5rem; color: #6b7280;">
+                    Already have an account? <a href="#" onclick="showPage('login'); return false;" style="color: #2563eb; font-weight: 600;">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page">
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h1>Welcome back, <span id="userName">User</span>!</h1>
+                <p style="color: #6b7280;">Manage your transactions and account</p>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <span>Active Transactions</span>
+                        <i data-feather="clock" width="20" height="20"></i>
+                    </div>
+                    <div class="card-value">2</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <span>Completed</span>
+                        <i data-feather="check-circle" width="20" height="20"></i>
+                    </div>
+                    <div class="card-value" style="color: #10b981;">5</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <span>Total Value</span>
+                        <i data-feather="dollar-sign" width="20" height="20"></i>
+                    </div>
+                    <div class="card-value" style="color: #8b5cf6;">$12,500</div>
+                </div>
+            </div>
+
+            <div class="transaction-list">
+                <div class="transaction-header">
+                    <h2>Recent Transactions</h2>
+                    <button class="btn btn-blue" onclick="showPage('create-transaction')">+ New Transaction</button>
+                </div>
+
+                <div class="transaction-item">
+                    <div class="transaction-top">
+                        <div>
+                            <div class="transaction-title">Website Development Project</div>
+                            <div class="transaction-info">Buyer: John Doe</div>
+                            <div class="transaction-info">Seller: Jane Smith</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="transaction-amount">$5,000</div>
+                            <span class="badge badge-progress">In Progress</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 0.875rem; color: #6b7280;">Jan 15, 2024</span>
+                        <a href="#" style="color: #2563eb; font-weight: 600; font-size: 0.875rem;">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="transaction-item">
+                    <div class="transaction-top">
+                        <div>
+                            <div class="transaction-title">Logo Design Package</div>
+                            <div class="transaction-info">Buyer: Mike Johnson</div>
+                            <div class="transaction-info">Seller: Sarah Lee</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="transaction-amount">$800</div>
+                            <span class="badge badge-pending">Pending</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 0.875rem; color: #6b7280;">Jan 20, 2024</span>
+                        <a href="#" style="color: #2563eb; font-weight: 600; font-size: 0.875rem;">View Details →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Transaction Page -->
+    <div id="create-transaction" class="page">
+        <div class="form-container" style="max-width: 700px;">
+            <div class="form-card">
+                <div class="form-header">
+                    <i data-feather="file-text" width="64" height="64"></i>
+                    <h2>Create New Transaction</h2>
+                    <p>Enter the details of your escrow transaction</p>
+                </div>
+                <form onsubmit="handleCreateTransaction(event)">
+                    <div class="form-group">
+                        <label>Transaction Title</label>
+                        <input type="text" placeholder="e.g., Website Development Project" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Transaction Amount (USD)</label>
+                        <input type="number" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea placeholder="Describe what this transaction is for..." required></textarea>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Buyer Email</label>
+                            <input type="email" placeholder="buyer@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Seller Email</label>
+                            <input type="email" placeholder="seller@example.com" required>
+                        </div>
+                    </div>
+                    <div class="alert">
+                        <div class="alert-info">
+                            <i data-feather="alert-circle" width="20" height="20"></i>
+                            <div>
+                                <p style="font-weight: 600; margin-bottom: 0.25rem;">Transaction Fee: 1.9%</p>
+                                <p style="font-size: 0.875rem;">Our secure escrow service fee will be calculated at checkout.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary" onclick="showPage('dashboard')" style="flex: 1;">Cancel</button>
+                        <button type="submit" class="btn btn-blue" style="flex: 1;">Create Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                    <i data-feather="shield" width="32" height="32"></i>
+                    <h3 style="font-size: 1.5rem;">SafeLinko</h3>
+                </div>
+                <p style="color: #9ca3af;">Secure escrow services for peace of mind in every transaction.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Product</h3>
+                <ul>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">API</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Compliance</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 SafeLinko. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+
+        // User state
+        let currentUser = null;
+
+        // Show/Hide pages
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageName).classList.add('active');
+            feather.replace();
+            window.scrollTo(0, 0);
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('mobile-active');
+        }
+
+        // Handle Login
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            currentUser = {
+                name: email.split('@')[0],
+                email: email
+            };
+            updateUserState();
+            showPage('dashboard');
+            alert('Login successful!');
+        }
+
+        // Handle Register
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            currentUser = {
+                name: name,
+                email: email
+            };
+            updateUserState();
+            showPage('dashboard');
+            alert('Account created successfully!');
+        }
+
+        // Handle Create Transaction
+        function handleCreateTransaction(event) {
+            event.preventDefault();
+            alert('Transaction created successfully!');
+            showPage('dashboard');
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            updateUserState();
+            showPage('home');
+            alert('Logged out successfully!');
+        }
+
+        // Update UI based on user state
+        function updateUserState() {
+            const loginBtn = document.getElementById('loginBtn');
+            const signupBtn = document.getElementById('signupBtn');
+            const dashboardBtn = document.getElementById('dashboardBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userName = document.getElementById('userName');
+
+            if (currentUser) {
+                loginBtn.classList.add('hidden');
+                signupBtn.classList.add('hidden');
+                dashboardBtn.classList.remove('hidden');
+                logoutBtn.classList.remove('hidden');
+                if (userName) {
+                    userName.textContent = currentUser.name;
+                }
+            } else {
+                loginBtn.classList.remove('hidden');
+                signupBtn.classList.remove('hidden');
+                dashboardBtn.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+            }
+        }
+
+        // Initialize
+        window.onload = function() {
+            feather.replace();
+            updateUserState();
+        };
+    </script>
+</body>
+</html>
+    <div id="how-it-works" class="page">
+        <div class="dashboard">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1 style="font-size: 3rem; margin-bottom: 1rem;">How SafeLinko Works</h1>
+                <p style="font-size: 1.25rem; color: #6b7280;">Our secure escrow process protects both buyers and sellers</p>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="feature-card" style="margin-bottom: 2rem;">
+                    <div style="display: flex; gap: 1.5rem; align-items: start;">
+                        <div style="background: #dbeafe; padding: 1rem; border-radius: 50%; flex-shrink: 0;">
+                            <i data-feather="file-text" width="32" height="32"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;">1. Create Transaction</h3>
+                            <p>Both parties agree on transaction terms. Buyer and seller details are verified and documented securely.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card" style="margin-bottom: 2rem;">
+                    <div style="display: flex; gap: 1.5rem; align-items: start;">
+                        <div style="background: #d1fae5; padding: 1rem; border-radius: 50%; flex-shrink: 0;">
+                            <i data-feather="dollar-sign" width="32" height="32"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;">2. Buyer Deposits Funds</h3>
+                            <p>Buyer securely deposits funds into SafeLinko escrow account. Money is held safely until conditions are met.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card" style="margin-bottom: 2rem;">
+                    <div style="display: flex; gap: 1.5rem; align-items: start;">
+                        <div style="background: #e9d5ff; padding: 1rem; border-radius: 50%; flex-shrink: 0;">
+                            <i data-feather="check-circle" width="32" height="32"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;">3. Seller Delivers</h3>
+                            <p>Seller provides the agreed goods or services. Buyer has time to inspect and approve the delivery.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div style="display: flex; gap: 1.5rem; align-items: start;">
+                        <div style="background: #fef3c7; padding: 1rem; border-radius: 50%; flex-shrink: 0;">
+                            <i data-feather="trending-up" width="32" height="32"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;">4. Funds Released</h3>
+                            <p>Once buyer approves, funds are released to seller. Transaction complete with full protection for both parties.</p>
+                        </div>
+                    </div>
+                </div>
